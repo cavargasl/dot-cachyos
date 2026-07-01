@@ -1,0 +1,15 @@
+source /usr/share/cachyos-fish-config/cachyos-config.fish
+
+# overwrite greeting
+# potentially disabling fastfetch
+#function fish_greeting
+#    # smth smth
+#end
+
+# dot-cachyos ssh-agent
+if test -f $HOME/.config/ssh/agent.env
+    set -gx SSH_AUTH_SOCK (grep '^SSH_AUTH_SOCK=' $HOME/.config/ssh/agent.env | cut -d= -f2-)
+    set -gx SSH_AGENT_PID (grep '^SSH_AGENT_PID=' $HOME/.config/ssh/agent.env | cut -d= -f2-)
+end
+
+alias ls 'eza -la --group-directories-first --icons=auto'
