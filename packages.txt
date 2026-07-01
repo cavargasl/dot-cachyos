@@ -5,3 +5,5 @@ stow
 which
 firefox-developer-edition
 eza
+docker
+lazydocker

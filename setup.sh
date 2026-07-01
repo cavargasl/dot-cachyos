@@ -18,12 +18,15 @@ source "$LIB_DIR/system.sh"
 source "$LIB_DIR/stow.sh"
 # shellcheck source=scripts/lib/hyprland.sh
 source "$LIB_DIR/hyprland.sh"
+# shellcheck source=scripts/lib/docker.sh
+source "$LIB_DIR/docker.sh"
 
 echo "=== Dot-cachyos bootstrap ==="
 
 ensure_ssh_agent
 install_ssh_agent_shell_hooks
 install_packages "$REPO_DIR"
+configure_docker
 maybe_clone_repo "$REPO_DIR"
 configure_locale
 apply_system_tweaks
@@ -31,3 +34,4 @@ stow_dotfiles "$REPO_DIR"
 reload_hyprland "$REPO_DIR"
 
 echo "=== Listo ==="
+activate_docker_group
