@@ -1,0 +1,7 @@
+# Archivos del repo que NO deben stowearse a ~/
+^/\.git
+^/\.cursor
+^/README\.md
+^/setup\.sh
+^/packages\.txt
+^/scripts

@@ -33,11 +33,11 @@ cp -a "$SRC" "$DEST"
 echo "Copiado: $SRC → $DEST"
 
 cd "$REPO_DIR"
-if stow . 2>/dev/null; then
+if stow -R -t "$HOME" . 2>/dev/null; then
     echo "Stow OK"
 else
     echo "Usando stow --adopt..."
-    stow --adopt .
+    stow -R -t "$HOME" --adopt .
 fi
 
 if [[ -L "$HOME/$REL" ]]; then
@@ -45,4 +45,8 @@ if [[ -L "$HOME/$REL" ]]; then
 else
     echo "Advertencia: $HOME/$REL no es symlink" >&2
     exit 1
+fi
+
+if [[ "$REL" == .config/hypr/* ]] && command -v hyprctl &>/dev/null && hyprctl version &>/dev/null; then
+    hyprctl reload && echo "Hyprland recargado."
 fi

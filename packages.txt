@@ -3,9 +3,5 @@
 
 stow
 which
-bitwarden
-bitwarden-cli
 firefox-developer-edition
 eza
-tmux
-nautilus
