@@ -1,0 +1,11 @@
+# Paquetes extra para instalar con setup.sh (uno por línea).
+# Comentarios con # se ignoran.
+
+stow
+which
+bitwarden
+bitwarden-cli
+firefox-developer-edition
+eza
+tmux
+nautilus
