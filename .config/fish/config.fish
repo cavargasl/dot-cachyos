@@ -13,3 +13,6 @@ if test -f $HOME/.config/ssh/agent.env
 end
 
 alias ls 'eza -la --group-directories-first --icons=auto'
+
+# Escape: borrar lo escrito en la línea de comandos
+bind \e 'commandline -r ""'
