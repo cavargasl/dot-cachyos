@@ -3,6 +3,7 @@
 
 stow
 which
+hypridle
 firefox-developer-edition
 eza
 docker

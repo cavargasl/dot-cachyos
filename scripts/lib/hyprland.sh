@@ -1,6 +1,20 @@
 # shellcheck shell=bash
 # Recargar Hyprland si hay config stowada y la sesión está activa
 
+enable_hypridle() {
+    command -v hypridle &>/dev/null || return 0
+
+    if systemctl --user enable --now hypridle.service 2>/dev/null; then
+        echo "hypridle habilitado."
+    elif pkill -x hypridle 2>/dev/null; then
+        hypridle &
+        echo "hypridle reiniciado."
+    else
+        hypridle &
+        echo "hypridle iniciado."
+    fi
+}
+
 reload_hyprland() {
     local repo_dir="$1"
 
@@ -16,4 +30,6 @@ reload_hyprland() {
     else
         echo "Hyprland no activo; omitiendo reload."
     fi
+
+    enable_hypridle
 }
