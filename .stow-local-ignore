@@ -3,5 +3,6 @@
 ^/\.cursor
 ^/README\.md
 ^/setup\.sh
+^/setup\.fish
 ^/packages\.txt
 ^/scripts

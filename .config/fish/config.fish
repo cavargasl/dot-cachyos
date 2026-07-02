@@ -13,6 +13,7 @@ if test -f $HOME/.config/ssh/agent.env
 end
 
 alias ls 'eza -la --group-directories-first --icons=auto'
+alias wk 'cd ~/Documents/HYFORCE'
 
 # Escape: borrar lo escrito en la línea de comandos
 bind \e 'commandline -r ""'

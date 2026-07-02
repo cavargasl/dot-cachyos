@@ -1,7 +1,25 @@
 #!/bin/bash
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Repo canónico; fallback a la ruta del script si aún no está en ~/
+REPO_DIR="${DOT_CACHYOS_REPO:-$HOME/dot-cachyos}"
+if [[ ! -f "$REPO_DIR/setup.sh" ]]; then
+    case "$0" in
+        bash | sh | -bash | -sh | */bash | */fish) ;;
+        *)
+            _candidate="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+            if [[ -f "$_candidate/setup.sh" ]]; then
+                REPO_DIR="$_candidate"
+            fi
+            ;;
+    esac
+fi
+if [[ ! -f "$REPO_DIR/setup.sh" ]]; then
+    echo "Error: clona dot-cachyos en ~/dot-cachyos y ejecuta ./setup.fish" >&2
+    exit 1
+fi
+unset _candidate
+
 LIB_DIR="$REPO_DIR/scripts/lib"
 
 # shellcheck source=scripts/lib/ssh-agent.sh

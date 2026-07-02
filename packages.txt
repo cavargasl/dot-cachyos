@@ -7,3 +7,5 @@ firefox-developer-edition
 eza
 docker
 lazydocker
+pnpm
+npm
