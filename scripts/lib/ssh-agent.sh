@@ -5,7 +5,7 @@ ensure_ssh_agent() {
     local agent_env="$HOME/.config/ssh/agent.env"
 
     agent_socket_alive() {
-        [[ -n "${SSH_AUTH_SOCK:-}" ]] && [[ -S "$SSH_AUTH_SOCK" ]]
+        [[ -n "${SSH_AUTH_SOCK:-}" ]] && [[ -S "$SSH_AUTH_SOCK" ]] && [[ -n "${SSH_AGENT_PID:-}" ]] && kill -0 "$SSH_AGENT_PID" 2>/dev/null
     }
 
     _ssh_agent_report() {

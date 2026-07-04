@@ -6,3 +6,5 @@
 ^/setup\.fish
 ^/packages\.txt
 ^/scripts
+^/\.opencode
+/\/node_modules\//
