@@ -15,5 +15,13 @@ end
 alias ls 'eza -la --group-directories-first --icons=auto'
 alias wk 'cd ~/Documents/HYFORCE'
 
+function cp-c --wraps=cat --description 'Copy content to clipboard'
+    if test (count $argv) -eq 0
+        echo "Usage: cp-c <file>" >&2
+        return 1
+    end
+    cat $argv | wl-copy
+end
+
 # Escape: borrar lo escrito en la línea de comandos
 bind \e 'commandline -r ""'
