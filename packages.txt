@@ -10,3 +10,4 @@ docker
 lazydocker
 pnpm
 npm
+localsend
