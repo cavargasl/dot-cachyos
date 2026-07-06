@@ -4,8 +4,8 @@
 enable_hypridle() {
     command -v hypridle &>/dev/null || return 0
 
-    if systemctl --user enable --now hypridle.service 2>/dev/null; then
-        echo "hypridle habilitado."
+    if systemctl --user enable hypridle.service 2>/dev/null && systemctl --user restart hypridle.service 2>/dev/null; then
+        echo "hypridle reiniciado."
     elif pkill -x hypridle 2>/dev/null; then
         hypridle &
         echo "hypridle reiniciado."
