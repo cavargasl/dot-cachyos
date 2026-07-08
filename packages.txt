@@ -11,3 +11,4 @@ lazydocker
 pnpm
 npm
 localsend
+libreoffice-still
