@@ -28,5 +28,9 @@ function cp-c --wraps=cat --description 'Copy content to clipboard'
     cat $argv | wl-copy
 end
 
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - fish)"
+
 # Escape: borrar lo escrito en la línea de comandos
 bind \e 'commandline -r ""'
