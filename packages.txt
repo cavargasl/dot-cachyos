@@ -13,3 +13,4 @@ npm
 localsend
 libreoffice-still
 neovim
+gwenview
