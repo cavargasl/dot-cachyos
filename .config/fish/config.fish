@@ -14,6 +14,11 @@ end
 
 alias ls 'eza -la --group-directories-first --icons=auto'
 alias wk 'cd ~/Documents/HYFORCE'
+alias vim nvim
+alias vi nvim
+
+set -gx EDITOR nvim
+set -gx VISUAL nvim
 
 function cp-c --wraps=cat --description 'Copy content to clipboard'
     if test (count $argv) -eq 0

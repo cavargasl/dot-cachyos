@@ -12,3 +12,4 @@ pnpm
 npm
 localsend
 libreoffice-still
+neovim

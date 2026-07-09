@@ -1,0 +1,12 @@
+[Default Applications]
+text/plain=nvim.desktop
+text/x-c=nvim.desktop
+text/x-c++=nvim.desktop
+text/x-python=nvim.desktop
+text/x-shellscript=nvim.desktop
+text/x-tex=nvim.desktop
+application/json=nvim.desktop
+application/xml=nvim.desktop
+application/javascript=nvim.desktop
+application/typescript=nvim.desktop
+inode/x-empty=nvim.desktop
