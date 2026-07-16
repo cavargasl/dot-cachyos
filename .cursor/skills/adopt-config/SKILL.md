@@ -21,9 +21,10 @@ Task Progress:
 - [ ] 1. Confirm target path (repo + $HOME)
 - [ ] 2. Check if already managed by stow
 - [ ] 3. Copy live config into repo
-- [ ] 4. Run stow (or stow --adopt)
-- [ ] 5. Verify symlink
-- [ ] 6. Edit repo copy only
+- [ ] 4. Create backup copy (-copy) before symlink
+- [ ] 5. Run stow (or stow --adopt)
+- [ ] 6. Verify symlink
+- [ ] 7. Edit repo copy only
 ```
 
 ### Step 1 — Resolve paths
@@ -69,7 +70,19 @@ Prefer the helper script when available:
 ~/dot-cachyos/scripts/adopt-config.sh .config/hypr/config/keybinds.lua
 ```
 
-### Step 4 — Stow
+### Step 4 — Backup before symlink (mandatory)
+
+Before creating **any** symlink, create a backup copy in the **same directory**
+with the suffix `-copy`:
+
+```bash
+target="$HOME/.config/hypr/config/keybinds.lua"
+cp "$target" "$target-copy"
+```
+
+If the file does not exist yet, skip the backup and proceed to stow.
+
+### Step 5 — Stow
 
 From repo root:
 
@@ -80,7 +93,7 @@ stow . 2>/dev/null || stow --adopt .
 
 Use `--adopt` when the live file still exists in `$HOME` and blocks stow.
 
-### Step 5 — Verify
+### Step 6 — Verify
 
 ```bash
 ls -la "$HOME/<path>"
@@ -89,7 +102,7 @@ ls -la "$HOME/<path>"
 
 Tell the user briefly: path adopted, symlink active, ready to customize.
 
-### Step 6 — Edit
+### Step 7 — Edit
 
 - Edit **only** `~/dot-cachyos/<path>`
 - Never edit the `$HOME` copy if it is a symlink
@@ -122,6 +135,8 @@ los cambios se cargan sin modificar `hyprland.lua`.
 Si `stow` no está instalado, crear el symlink a mano:
 
 ```bash
+cp ~/.config/hypr/config/keybinds.lua \
+   ~/.config/hypr/config/keybinds.lua-copy
 ln -sf ~/dot-cachyos/.config/hypr/config/keybinds.lua \
        ~/.config/hypr/config/keybinds.lua
 ```
