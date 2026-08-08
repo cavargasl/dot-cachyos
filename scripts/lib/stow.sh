@@ -3,15 +3,17 @@
 
 stow_dotfiles() {
     local repo_dir="$1"
+    local stow_err
 
     cd "$repo_dir"
 
-    if stow -R -t "$HOME" . 2>/dev/null; then
+    if stow_err="$(stow -R -t "$HOME" . 2>&1)"; then
         echo "Dotfiles instalados correctamente."
-    elif stow -R -t "$HOME" --adopt .; then
-        echo "Cambios adoptados. Revisa el diff con 'git diff' en ~/dot-cachyos/."
     else
-        echo "Error: stow falló. Revisa conflictos con 'stow -R -t ~ -v .'" >&2
+        echo "Error: stow no pudo enlazar los dotfiles:" >&2
+        echo "$stow_err" >&2
+        echo "No se sobrescribió nada del repo. Resuelve el conflicto indicado" >&2
+        echo "arriba y repite setup.sh." >&2
         exit 1
     fi
 

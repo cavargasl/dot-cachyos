@@ -4,13 +4,21 @@
 enable_hypridle() {
     command -v hypridle &>/dev/null || return 0
 
+    # El servicio solo arranca si hay sesión gráfica (ConditionEnvironment=WAYLAND_DISPLAY),
+    # así que restartearlo desde la terminal es seguro aunque no traiga esa variable.
     if systemctl --user enable hypridle.service 2>/dev/null && systemctl --user restart hypridle.service 2>/dev/null; then
         echo "hypridle reiniciado."
-    elif pkill -x hypridle 2>/dev/null; then
-        hypridle &
+        return 0
+    fi
+
+    # Sin acceso al user manager: lanzar hypridle a mano, solo dentro de una sesión Wayland.
+    [[ -n "${WAYLAND_DISPLAY:-}" ]] || return 0
+
+    if pkill -x hypridle 2>/dev/null; then
+        hypridle &>/dev/null &
         echo "hypridle reiniciado."
     else
-        hypridle &
+        hypridle &>/dev/null &
         echo "hypridle iniciado."
     fi
 }
