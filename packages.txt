@@ -11,7 +11,7 @@ lazydocker
 pnpm
 npm
 localsend
-libreoffice-still
+onlyoffice-bin
 neovim
 gwenview
 haruna
